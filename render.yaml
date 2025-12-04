@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: telegram-predskazanie-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET_TOKEN
+        sync: false
+      - key: EXTERNAL_URL
+        sync: false
